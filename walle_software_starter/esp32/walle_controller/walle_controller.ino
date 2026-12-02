@@ -72,8 +72,8 @@ const int PIN_TRIG = 17;
 const int PIN_ECHO = 18;
 
 // MPU6050 6-DoF IMU I2C Pins
-const int PIN_SDA = 21;
-const int PIN_SCL = 22;
+#define I2C_SDA 21
+#define I2C_SCL 20
 const uint8_t MPU6050_ADDR = 0x68;
 const uint8_t MPU6050_PWR_MGMT_1 = 0x6B;
 const uint8_t MPU6050_ACCEL_XOUT_H = 0x3B;
@@ -171,7 +171,7 @@ void setup() {
   digitalWrite(PIN_TRIG, LOW);
 
   // 4. Configure I2C for MPU6050 with timeout protection
-  Wire.begin(PIN_SDA, PIN_SCL);
+  Wire.begin(I2C_SDA, I2C_SCL);
   Wire.setTimeOut(25); // Prevent bus lockup if MPU6050 is disconnected or noisy
   imuAvailable = initMPU6050();
   if (imuAvailable) {
